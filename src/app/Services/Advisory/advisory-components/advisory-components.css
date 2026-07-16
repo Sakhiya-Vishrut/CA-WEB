@@ -1,0 +1,161 @@
+/*==========================================
+        CONSULTANCY & ADVISORY STYLING
+==========================================*/
+
+/* Common Layout Helpers */
+.section-subtitle {
+    display: inline-block;
+    color: #d4af37;
+    font-size: 14px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.section-heading {
+    font-size: 38px;
+    font-weight: 700;
+    color: #2f3e46;
+    margin-bottom: 20px;
+}
+
+.bg-light-gray {
+    background-color: #f4f6f8;
+}
+
+.bg-light-gray-opacity {
+    background-color: rgba(244, 246, 248, 0.5);
+}
+
+.max-w-600 {
+    max-width: 600px;
+}
+
+.text-gold {
+    color: #d4af37 !important;
+}
+
+/* =========================================
+   HERO BANNER
+   ========================================= */
+.advisory-hero-info {
+    background: linear-gradient(rgba(25, 38, 48, 0.88), rgba(25, 38, 48, 0.88)), url('/assets/images/Advisory.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 170px 0 130px 0; /* Vertical padding clearing fixed header */
+    color: #ffffff;
+}
+
+.section-subtitle-badge {
+    display: inline-block;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 30px;
+    text-transform: uppercase;
+}
+
+.text-light-opacity {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   CORE SERVICES GRID
+   ========================================= */
+.info-service-card {
+    border-top: 4px solid transparent !important;
+    transition: all 0.35s ease;
+}
+
+.info-service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08) !important;
+    border-top: 4px solid #d4af37 !important;
+}
+
+.info-bullets li {
+    font-size: 14.5px;
+    margin-bottom: 9px;
+    color: #555555;
+    display: flex;
+    align-items: center;
+}
+
+/* =========================================
+   PROCESS TIMELINE FLOW
+   ========================================= */
+.process-info-card {
+    border-left: 4px solid transparent !important;
+    transition: all 0.3s ease;
+}
+
+.process-info-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    border-color: #d4af37 !important;
+    border-left: 4px solid #d4af37 !important;
+}
+
+/* =========================================
+   COMPLIANCE STANDARDS & CHECKS
+   ========================================= */
+.quality-info-box {
+    border-left: 4px solid #d4af37 !important;
+}
+
+.quality-info-box hr {
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   INFORMATIONAL NOTE
+   ========================================= */
+.info-note-box {
+    border-top: 4px solid #d4af37 !important;
+    max-width: 600px;
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================= */
+@media (max-width: 991.98px) {
+    .advisory-hero-info {
+        padding: 140px 0 100px 0;
+    }
+    .advisory-hero-info h1 {
+        font-size: 38px;
+    }
+    .section-heading {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .advisory-hero-info {
+        padding: 110px 0 70px 0;
+    }
+    .advisory-hero-info h1 {
+        font-size: 30px;
+    }
+    .advisory-hero-info p {
+        font-size: 16px;
+    }
+    .section-heading {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .advisory-hero-info h1 {
+        font-size: 26px;
+    }
+    .section-heading {
+        font-size: 24px;
+    }
+}

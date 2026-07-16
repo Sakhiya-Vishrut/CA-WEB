@@ -1,0 +1,263 @@
+/*==========================================
+        AUDIT & ASSURANCE SERVICES PAGE STYLING
+==========================================*/
+
+/* Common Layout Helpers */
+.section-subtitle {
+    display: inline-block;
+    color: #d4af37;
+    font-size: 14px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.section-heading {
+    font-size: 38px;
+    font-weight: 700;
+    color: #2f3e46;
+    margin-bottom: 20px;
+}
+
+.bg-light-gray {
+    background-color: #f4f6f8;
+}
+
+.bg-light-gray-opacity {
+    background-color: rgba(244, 246, 248, 0.5);
+}
+
+.max-w-600 {
+    max-width: 600px;
+}
+
+.text-gold {
+    color: #d4af37 !important;
+}
+
+/* Custom Buttons */
+.btn-primary-custom {
+    background-color: #d4af37;
+    border: 2px solid #d4af37;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+    background-color: #c89b2a;
+    border-color: #c89b2a;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.35);
+}
+
+/* =========================================
+   HERO BANNER
+   ========================================= */
+.audit-banner {
+    background: linear-gradient(rgba(25, 38, 48, 0.86), rgba(25, 38, 48, 0.86)), url('/assets/images/Audit-Assurance.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 170px 0 160px 0; /* Vertical padding clearing fixed header */
+    color: #ffffff;
+    text-align: center;
+}
+
+.audit-banner h1 {
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.25;
+}
+
+.text-light-opacity {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   FLOATING HIGHLIGHT CARDS
+   ========================================= */
+.floating-highlights-section {
+    z-index: 10;
+}
+
+.floating-row {
+    margin-top: -80px; /* Pulls cards up over the banner */
+}
+
+.highlight-card {
+    border-top: 4px solid #2f3e46 !important;
+    transition: all 0.35s ease;
+}
+
+.highlight-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12) !important;
+    border-top: 4px solid #d4af37 !important;
+}
+
+.highlight-icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    transition: all 0.3s ease;
+}
+
+.highlight-card:hover .highlight-icon-box {
+    background-color: #d4af37 !important;
+    transform: rotate(360deg);
+}
+
+/* =========================================
+   ALTERNATING SERVICES SHOWCASE
+   ========================================= */
+.service-number {
+    font-size: 64px;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.bullets-check li {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+}
+
+.bullets-check li i {
+    font-size: 14px;
+}
+
+.audit-services-section img {
+    transition: transform 0.4s ease;
+}
+
+.audit-services-section .row:hover img {
+    transform: scale(1.02);
+}
+
+/* =========================================
+   AUDIT METHODOLOGY (PHASES)
+   ========================================= */
+.phase-card {
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.phase-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    border-color: #d4af37;
+}
+
+.phase-badge {
+    border: 1px solid rgba(212, 175, 55, 0.4) !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.phase-card:hover .phase-badge {
+    background-color: #d4af37;
+    color: #ffffff !important;
+    border-color: #d4af37 !important;
+}
+
+/* =========================================
+   STANDARDS & COMPLIANCE
+   ========================================= */
+.standard-item {
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.standard-item:hover {
+    background-color: #ffffff !important;
+    border-color: #d4af37;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================================
+   ACCORDION (FAQ)
+   ========================================= */
+.accordion-button::after {
+    filter: sepia(100%) hue-rotate(30deg) saturate(300%);
+}
+
+.accordion-button:not(.collapsed) {
+    color: #d4af37 !important;
+    background-color: rgba(212, 175, 55, 0.05) !important;
+    box-shadow: none !important;
+}
+
+.accordion-button:focus {
+    box-shadow: none !important;
+}
+
+.accordion-item {
+    border: 1px solid #e9ecef !important;
+}
+
+.cta-panel:hover {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================= */
+@media (max-width: 991.98px) {
+    .audit-banner {
+        padding: 130px 0 120px 0;
+    }
+    .audit-banner h1 {
+        font-size: 42px;
+    }
+    .section-heading {
+        font-size: 32px;
+    }
+    .floating-row {
+        margin-top: -60px; /* Reduce negative margin on medium screens */
+    }
+}
+
+@media (max-width: 767.98px) {
+    .audit-banner {
+        padding: 100px 0 80px 0;
+    }
+    .audit-banner h1 {
+        font-size: 32px;
+    }
+    .audit-banner p {
+        font-size: 16px;
+    }
+    .section-heading {
+        font-size: 28px;
+    }
+    .floating-row {
+        margin-top: -30px; /* Barely overlap on mobile to avoid overlapping content */
+    }
+    .cta-panel {
+        text-align: center;
+    }
+    .cta-panel .btn-primary-custom {
+        width: 100%;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .audit-banner h1 {
+        font-size: 26px;
+    }
+    .section-heading {
+        font-size: 24px;
+    }
+}

@@ -1,0 +1,326 @@
+/*==========================================
+        GST SERVICES PAGE STYLING
+==========================================*/
+
+:root {
+    --primary: #d4af37;        /* Gold */
+    --secondary: #2f3e46;      /* Dark Slate */
+    --primary-hover: #c89b2a;
+    --light-bg: #f8f9fa;
+    --text-color: #666666;
+    --border-color: #e9ecef;
+}
+
+/* Common Variables Override */
+.section-subtitle {
+    display: inline-block;
+    color: #d4af37;
+    font-size: 14px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.section-heading {
+    font-size: 38px;
+    font-weight: 700;
+    color: #2f3e46;
+    margin-bottom: 20px;
+}
+
+.bg-light-gray {
+    background-color: #f4f6f8;
+}
+
+.bg-light-gray-opacity {
+    background-color: rgba(244, 246, 248, 0.5);
+}
+
+.max-w-600 {
+    max-width: 600px;
+}
+
+/* =========================================
+   HERO BANNER
+   ========================================= */
+.gst-banner {
+    background: linear-gradient(rgba(25, 38, 48, 0.85), rgba(25, 38, 48, 0.85)), url('/assets/images/GST-Service-2.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 160px 0 120px 0; /* Vertical padding accounting for glass header */
+    color: #ffffff;
+}
+
+.gst-banner h1 {
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.25;
+}
+
+.text-light-opacity {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+/* Custom Buttons */
+.btn-primary-custom {
+    background-color: #d4af37;
+    border: 2px solid #d4af37;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+    background-color: #c89b2a;
+    border-color: #c89b2a;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.35);
+}
+
+.btn-outline-light-custom {
+    background-color: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-light-custom:hover {
+    background-color: #ffffff;
+    color: #2f3e46;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   VALUE CARD
+   ========================================= */
+.value-card {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef !important;
+    transition: all 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08) !important;
+    border-color: #d4af37 !important;
+}
+
+.value-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: rgba(212, 175, 55, 0.1);
+    color: #d4af37;
+    font-size: 26px;
+}
+
+/* =========================================
+   SERVICE CARDS
+   ========================================= */
+.service-detail-card {
+    border-top: 4px solid transparent !important;
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.service-detail-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.09) !important;
+    border-top: 4px solid #d4af37 !important;
+}
+
+.service-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    background-color: #2f3e46;
+    color: #ffffff;
+    font-size: 24px;
+    transition: all 0.3s ease;
+}
+
+.service-detail-card:hover .service-icon-box {
+    background-color: #d4af37;
+    color: #ffffff;
+}
+
+.service-bullets li {
+    font-size: 14.5px;
+    margin-bottom: 9px;
+    color: #555555;
+    display: flex;
+    align-items: center;
+}
+
+.service-bullets li i {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* =========================================
+   WHY CHOOSE US LIST
+   ========================================= */
+.why-item {
+    padding: 10px 0;
+}
+
+.why-item h5 {
+    color: #2f3e46;
+}
+
+.why-gst-section img {
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+}
+
+/* =========================================
+   TIMELINE STYLING
+   ========================================= */
+.custom-timeline {
+    position: relative;
+    padding-left: 40px; /* Slight horizontal spacing for timeline container */
+}
+
+.custom-timeline::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    bottom: 15px;
+    left: 20px;
+    width: 2px;
+    background-color: #d4af37;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-badge {
+    position: absolute;
+    left: -36px; /* Positions badge directly on top of the vertical line */
+    top: 15px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #2f3e46;
+    border: 3px solid #ffffff;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover .timeline-badge {
+    background-color: #d4af37;
+    transform: scale(1.1);
+}
+
+.timeline-content {
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover .timeline-content {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06) !important;
+    border-color: #d4af37;
+}
+
+/* =========================================
+   ACCORDION (FAQ)
+   ========================================= */
+.accordion-button::after {
+    filter: sepia(100%) hue-rotate(30deg) saturate(300%);
+}
+
+.accordion-button:not(.collapsed) {
+    color: #d4af37 !important;
+    background-color: rgba(212, 175, 55, 0.05) !important;
+    box-shadow: none !important;
+}
+
+.accordion-button:focus {
+    box-shadow: none !important;
+}
+
+.accordion-item {
+    border: 1px solid #e9ecef !important;
+}
+
+/* Responsive Overrides */
+@media (max-width: 991.98px) {
+    .gst-banner {
+        padding: 130px 0 90px 0;
+    }
+    .gst-banner h1 {
+        font-size: 42px;
+    }
+    .section-heading {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .gst-banner {
+        padding: 100px 0 60px 0;
+    }
+    .gst-banner h1 {
+        font-size: 30px;
+    }
+    .gst-banner p {
+        font-size: 16px;
+    }
+    .section-heading {
+        font-size: 26px;
+    }
+    .custom-timeline {
+        padding-left: 30px;
+    }
+    .custom-timeline::before {
+        left: 15px;
+    }
+    .timeline-badge {
+        left: -31px;
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+    }
+    .btn-primary-custom,
+    .btn-outline-light-custom {
+        width: 100%;
+        margin-bottom: 12px;
+        text-align: center;
+    }
+    .btn-primary-custom {
+        margin-right: 0 !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .gst-banner h1 {
+        font-size: 26px;
+    }
+    .section-heading {
+        font-size: 24px;
+    }
+    .timeline-content {
+        padding: 1.25rem !important;
+    }
+}

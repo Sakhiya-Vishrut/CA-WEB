@@ -1,0 +1,354 @@
+/*==========================================
+        INCOME TAX SERVICES PAGE STYLING
+==========================================*/
+
+/* Common Layout Helpers */
+.section-subtitle {
+    display: inline-block;
+    color: #d4af37;
+    font-size: 14px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.section-heading {
+    font-size: 38px;
+    font-weight: 700;
+    color: #2f3e46;
+    margin-bottom: 20px;
+}
+
+.bg-light-gray {
+    background-color: #f4f6f8;
+}
+
+.bg-light-gray-opacity {
+    background-color: rgba(244, 246, 248, 0.5);
+}
+
+.max-w-600 {
+    max-width: 600px;
+}
+
+/* =========================================
+   SPLIT HERO SECTION
+   ========================================= */
+.tax-hero-section {
+    background: linear-gradient(rgba(25, 38, 48, 0.88), rgba(25, 38, 48, 0.88)), url('/assets/images/incometax.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 160px 0 110px 0; /* Vertical padding clearing fixed header */
+    color: #ffffff;
+}
+
+.hero-subtitle-badge {
+    display: inline-block;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 30px;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+.text-light-opacity {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* Custom Buttons */
+.btn-gold-solid {
+    background-color: #d4af37;
+    border: 2px solid #d4af37;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.btn-gold-solid:hover {
+    background-color: #c89b2a;
+    border-color: #c89b2a;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.35);
+}
+
+.btn-outline-white {
+    background-color: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-white:hover {
+    background-color: #ffffff;
+    color: #2f3e46;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   TAX CALENDAR CARD (HERO RIGHT)
+   ========================================= */
+.calendar-card {
+    background: rgba(47, 62, 70, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 4px solid #d4af37;
+}
+
+.bg-gold {
+    background-color: #d4af37;
+}
+
+.bg-white-opacity {
+    background-color: rgba(255, 255, 255, 0.12);
+    min-width: 55px;
+    transition: all 0.3s ease;
+}
+
+.calendar-item:hover .bg-white-opacity {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.date-badge .month {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   METRICS & STATS
+   ========================================= */
+.stat-box {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border-color: #d4af37;
+}
+
+.stat-label {
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   ASYMMETRIC SERVICE CARDS
+   ========================================= */
+.asymmetric-card {
+    border-left: 4px solid transparent;
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.asymmetric-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08) !important;
+    border-left: 4px solid #d4af37;
+}
+
+.card-icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    transition: all 0.3s ease;
+}
+
+.asymmetric-card:hover .card-icon-wrapper {
+    background-color: #d4af37 !important;
+}
+
+.badge.bg-light-gold {
+    background-color: rgba(212, 175, 55, 0.15);
+    color: #2f3e46;
+    font-weight: 600;
+}
+
+/* =========================================
+   WHY CHOOSE US LIST
+   ========================================= */
+.why-item {
+    padding: 10px 0;
+}
+
+.why-item h5 {
+    color: #2f3e46;
+}
+
+.why-tax-section img {
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+}
+
+/* =========================================
+   TAX REGIME COMPARATOR
+   ========================================= */
+.alert-gold-light {
+    background-color: rgba(212, 175, 55, 0.08);
+    border-left: 4px solid #d4af37 !important;
+}
+
+.text-gold {
+    color: #d4af37 !important;
+}
+
+.comparison-table-wrapper {
+    border: 1px solid #e9ecef;
+}
+
+.comparison-table-wrapper table th {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.comparison-table-wrapper table td {
+    vertical-align: middle;
+}
+
+/* =========================================
+   HORIZONTAL PROCESS STEPS
+   ========================================= */
+.step-card {
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.step-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    border-color: #d4af37;
+}
+
+.step-badge {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.step-card:hover .step-badge {
+    background-color: #d4af37 !important;
+    color: #ffffff !important;
+    transform: scale(1.1);
+}
+
+/* =========================================
+   ACCORDION (FAQ)
+   ========================================= */
+.accordion-button::after {
+    filter: sepia(100%) hue-rotate(30deg) saturate(300%);
+}
+
+.accordion-button:not(.collapsed) {
+    color: #d4af37 !important;
+    background-color: rgba(212, 175, 55, 0.05) !important;
+    box-shadow: none !important;
+}
+
+.accordion-button:focus {
+    box-shadow: none !important;
+}
+
+.accordion-item {
+    border: 1px solid #e9ecef !important;
+}
+
+.z-index-2 {
+    z-index: 2;
+}
+
+.contact-card {
+    border-top: 4px solid #d4af37;
+}
+
+.contact-card .form-control,
+.contact-card .form-select {
+    padding: 10px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+}
+
+.contact-card .form-control:focus,
+.contact-card .form-select:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.15);
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================= */
+@media (max-width: 991.98px) {
+    .tax-hero-section {
+        padding: 130px 0 80px 0;
+    }
+    .hero-title {
+        font-size: 38px;
+    }
+    .section-heading {
+        font-size: 32px;
+    }
+    .comparison-table-wrapper {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .tax-hero-section {
+        padding: 100px 0 60px 0;
+    }
+    .hero-title {
+        font-size: 30px;
+    }
+    .hero-description {
+        font-size: 16px;
+    }
+    .section-heading {
+        font-size: 26px;
+    }
+    .btn-gold-solid,
+    .btn-outline-white {
+        width: 100%;
+        margin-bottom: 5px;
+        text-align: center;
+    }
+    .asymmetric-card {
+        flex-direction: column;
+    }
+    .card-icon-wrapper {
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-title {
+        font-size: 26px;
+    }
+    .section-heading {
+        font-size: 24px;
+    }
+    .comparison-table-wrapper table th,
+    .comparison-table-wrapper table td {
+        font-size: 13px;
+        padding: 10px 8px !important;
+    }
+}
