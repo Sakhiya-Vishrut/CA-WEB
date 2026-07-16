@@ -1,0 +1,451 @@
+/*==========================================
+        ABOUT PAGE
+==========================================*/
+
+:root {
+    --primary: #d4af37;
+    --secondary: #2f3e46;
+    --light: #f8f9fa;
+    --white: #fff;
+    --text: #666;
+}
+
+/*==========================
+ABOUT BANNER
+==========================*/
+
+.about-banner {
+
+    background: linear-gradient(rgba(25,38,48,.82), rgba(25,38,48,.82)), url(/assets/images/AboutUs-3.png);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding: 120px 0;
+
+    text-align: center;
+
+    color: #fff;
+
+}
+
+.section-subtitle {
+
+    display: inline-block;
+
+    color: var(--primary);
+
+    font-size: 15px;
+
+    letter-spacing: 2px;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    margin-bottom: 20px;
+
+}
+
+.about-banner h1 {
+
+    font-size: 52px;
+
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    margin-bottom: 25px;
+
+}
+
+.about-banner p {
+
+    color: #ddd;
+
+    font-size: 19px;
+
+    line-height: 1.9;
+
+}
+
+/*==========================
+COMMON
+==========================*/
+
+.section-heading {
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+    color: var(--secondary);
+
+    margin-bottom: 25px;
+
+}
+
+.about-section,
+.story-section {
+
+    background: #fff;
+
+}
+
+.story-section {
+
+    background: var(--light);
+
+}
+
+.about-image img {
+
+    transition: .4s;
+
+}
+
+.about-image img:hover {
+
+    transform: scale(1.03);
+
+}
+
+/*==========================
+TEXT
+==========================*/
+
+.about-section p,
+.story-section p {
+
+    color: var(--text);
+
+    line-height: 1.9;
+
+    font-size: 17px;
+
+}
+
+/*==========================
+LIST
+==========================*/
+
+.about-list {
+
+    margin-top: 35px;
+
+}
+
+.about-item {
+
+    display: flex;
+
+    align-items: center;
+
+    margin-bottom: 18px;
+
+}
+
+.about-item i {
+
+    color: var(--primary);
+
+    font-size: 22px;
+
+    margin-right: 15px;
+
+}
+
+.about-item span {
+
+    font-weight: 600;
+
+    color: #333;
+
+}
+
+/*==========================
+MISSION
+==========================*/
+
+.mission-area {
+
+    background: #fff;
+
+}
+
+.purpose-card {
+
+    background: #fff;
+
+    border-radius: 15px;
+
+    padding: 40px;
+
+    text-align: center;
+
+    height: 100%;
+
+    transition: .35s;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+
+}
+
+.purpose-card:hover {
+
+    transform: translateY(-8px);
+
+}
+
+.icon-box {
+
+    width: 80px;
+
+    height: 80px;
+
+    margin: auto;
+
+    margin-bottom: 25px;
+
+    border-radius: 50%;
+
+    background: var(--primary);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+.icon-box i {
+
+    color: #d4af37 !important;
+    font-size: 70px;
+}
+
+.purpose-card h3 {
+
+    color: var(--secondary);
+
+    margin-bottom: 20px;
+
+    font-weight: 700;
+
+}
+
+.purpose-card p {
+
+    color: var(--text);
+
+    line-height: 1.8;
+
+}
+
+/*==========================
+IMAGE
+==========================*/
+
+.about-image {
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+}
+
+.about-image img {
+
+    width: 100%;
+
+}
+
+/*==========================
+ANIMATION
+==========================*/
+
+.about-image img,
+.purpose-card {
+
+    animation: fadeUp .8s ease;
+
+}
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(40px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+/*==========================
+RESPONSIVE
+==========================*/
+
+@media (max-width:1200px) {
+
+    .about-banner h1 {
+
+        font-size: 46px;
+
+    }
+
+    .section-heading {
+
+        font-size: 36px;
+
+    }
+
+}
+
+@media (max-width:991px) {
+
+    .about-banner {
+
+        padding: 90px 0;
+
+    }
+
+    .about-banner h1 {
+
+        font-size: 38px;
+
+    }
+
+    .section-heading {
+
+        font-size: 32px;
+
+    }
+
+    .about-image {
+
+        margin-bottom: 30px;
+
+    }
+
+    .purpose-card {
+
+        margin-bottom: 25px;
+
+    }
+
+}
+
+@media (max-width:768px) {
+
+    .about-banner {
+
+        padding: 80px 20px;
+
+    }
+
+    .about-banner h1 {
+
+        font-size: 32px;
+
+    }
+
+    .about-banner p {
+
+        font-size: 16px;
+
+    }
+
+    .section-heading {
+
+        font-size: 28px;
+
+    }
+
+    .about-section p,
+    .story-section p {
+
+        font-size: 16px;
+
+    }
+
+    .purpose-card {
+
+        padding: 30px;
+
+    }
+
+    .icon-box {
+
+        width: 70px;
+
+        height: 70px;
+
+    }
+
+    .icon-box i {
+
+        font-size: 28px;
+
+    }
+
+}
+
+@media (max-width:576px) {
+
+    .about-banner {
+
+        padding: 70px 15px;
+
+    }
+
+    .about-banner h1 {
+
+        font-size: 28px;
+
+        line-height: 1.4;
+
+    }
+
+    .section-heading {
+
+        font-size: 24px;
+
+    }
+
+    .section-subtitle {
+
+        font-size: 13px;
+
+    }
+
+    .about-item {
+
+        align-items: flex-start;
+
+    }
+
+    .about-item span {
+
+        font-size: 15px;
+
+    }
+
+    .purpose-card {
+
+        padding: 25px;
+
+    }
+
+}
