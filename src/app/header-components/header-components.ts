@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { RouterLink, RouterLinkActive } from "@angular/router";
 
 @Component({
@@ -7,4 +7,18 @@ import { RouterLink, RouterLinkActive } from "@angular/router";
   templateUrl: './header-components.html',
   styleUrl: './header-components.css',
 })
-export class HeaderComponents {}
+export class HeaderComponents {
+  closeMenu(navbarNav: HTMLElement) {
+    if (navbarNav.classList.contains('show')) {
+      navbarNav.classList.remove('show');
+    }
+  }
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    const navbarCollapse = document.getElementById('navbarNav');
+    if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+      navbarCollapse.classList.remove('show');
+    }
+  }
+}

@@ -3,7 +3,7 @@
   <div class="container">
 
     <!-- Logo -->
-<a class="navbar-brand" routerLink="/Home">
+<a class="navbar-brand" routerLink="/Home" (click)="closeMenu(navbarNav)">
   <!-- <img src="/Favicon-2.jpeg" alt="Saiyed & Associates Logo" class="navbar-logo"> -->
   Saiyed & Associates
 </a>
@@ -24,7 +24,7 @@
 
     <!-- Navbar -->
 
-    <div class="collapse navbar-collapse" id="navbarNav">
+    <div class="collapse navbar-collapse" id="navbarNav" #navbarNav>
 
       <ul class="navbar-nav ms-auto align-items-lg-center">
 
@@ -33,7 +33,8 @@
             class="nav-link"
             routerLink="/Home"
             routerLinkActive="active"
-            [routerLinkActiveOptions]="{exact:true}">
+            [routerLinkActiveOptions]="{exact:true}"
+            (click)="closeMenu(navbarNav)">
             Home
           </a>
         </li>
@@ -56,7 +57,8 @@
             <li>
               <a
                 class="dropdown-item"
-                routerLink="/Service/GST-services">
+                routerLink="/Service/GST-services"
+                (click)="closeMenu(navbarNav)">
                 GST Services
               </a>
             </li>
@@ -64,7 +66,8 @@
             <li>
               <a
                 class="dropdown-item"
-                routerLink="/Service/Income-Tax">
+                routerLink="/Service/Income-Tax"
+                (click)="closeMenu(navbarNav)">
                 Income Tax
               </a>
             </li>
@@ -72,7 +75,8 @@
             <li>
               <a
                 class="dropdown-item"
-                routerLink="/Service/Audit-Assurance">
+                routerLink="/Service/Audit-Assurance"
+                (click)="closeMenu(navbarNav)">
                 Audit & Assurance
               </a>
             </li>
@@ -80,7 +84,8 @@
             <li>
               <a
                 class="dropdown-item"
-                routerLink="/Service/Consultancy-and-advisory">
+                routerLink="/Service/Consultancy-and-advisory"
+                (click)="closeMenu(navbarNav)">
                 Consultancy and advisory
               </a>
             </li>
@@ -88,7 +93,8 @@
             <li>
               <a
                 class="dropdown-item"
-                routerLink="/Service/Litigation">
+                routerLink="/Service/Litigation"
+                (click)="closeMenu(navbarNav)">
                 Litigation
               </a>
             </li>
@@ -101,7 +107,8 @@
           <a
             class="nav-link"
             routerLink="/About-Us"
-            routerLinkActive="active">
+            routerLinkActive="active"
+            (click)="closeMenu(navbarNav)">
             About
           </a>
         </li>
@@ -110,7 +117,8 @@
           <a
             class="nav-link"
             routerLink="/Contact-Us"
-            routerLinkActive="active">
+            routerLinkActive="active"
+            (click)="closeMenu(navbarNav)">
             Contact
           </a>
         </li>

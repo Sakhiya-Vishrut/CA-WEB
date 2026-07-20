@@ -1,1 +1,19 @@
-/* You can add global styles to this file, and also import other style files */
+html, :root {
+    scroll-behavior: auto !important;
+}
+
+/* Prevent horizontal overflow across the entire project */
+html, body {
+    overflow-x: hidden !important;
+    width: 100%;
+}
+
+/* Global Text Selection Highlight (Solid Light Gold with High-Contrast Dark Text) */
+::selection {
+    background-color: #e9cb70 !important;
+    color: #2f3e46 !important;
+}
+::-moz-selection {
+    background-color: #e9cb70 !important;
+    color: #2f3e46 !important;
+}
