@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, AfterViewInit, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-contact-us-components',
@@ -6,4 +7,72 @@ import { Component } from '@angular/core';
   templateUrl: './contact-us-components.html',
   styleUrl: './contact-us-components.css',
 })
-export class ContactUsComponents {}
+export class ContactUsComponents implements AfterViewInit {
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+
+  ngAfterViewInit() {
+    if (isPlatformBrowser(this.platformId)) {
+      // Stagger animate cards
+      const cards = document.querySelectorAll('.contact-card, .desk-card, .contact-form');
+      cards.forEach((card, index) => {
+        const htmlCard = card as HTMLElement;
+        htmlCard.style.opacity = '0';
+        htmlCard.style.transform = 'translateY(30px)';
+        
+        setTimeout(() => {
+          htmlCard.animate([
+            { opacity: 0, transform: 'translateY(30px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ], {
+            duration: 800,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            fill: 'forwards'
+          });
+        }, index * 150);
+      });
+
+      // Stagger/Slide animations for side-by-side column layouts
+      const rows = document.querySelectorAll('.row');
+      rows.forEach(row => {
+        const cols = Array.from(row.children).filter(child => {
+          const className = child.className;
+          return className.includes('col-lg-6') || className.includes('col-md-6') || 
+                 className.includes('col-lg-5') || className.includes('col-lg-7') ||
+                 className.includes('col-lg-4') || className.includes('col-lg-8');
+        });
+
+        if (cols.length === 2) {
+          const leftCol = cols[0] as HTMLElement;
+          const rightCol = cols[1] as HTMLElement;
+
+          leftCol.style.opacity = '0';
+          leftCol.style.transform = 'translateX(-30px)';
+          rightCol.style.opacity = '0';
+          rightCol.style.transform = 'translateX(30px)';
+
+          setTimeout(() => {
+            leftCol.animate([
+              { opacity: 0, transform: 'translateX(-30px)' },
+              { opacity: 1, transform: 'translateX(0)' }
+            ], {
+              duration: 900,
+              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              fill: 'forwards'
+            });
+          }, 100);
+
+          setTimeout(() => {
+            rightCol.animate([
+              { opacity: 0, transform: 'translateX(30px)' },
+              { opacity: 1, transform: 'translateX(0)' }
+            ], {
+              duration: 900,
+              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              fill: 'forwards'
+            });
+          }, 100);
+        }
+      });
+    }
+  }
+}

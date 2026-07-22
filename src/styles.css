@@ -1,14 +1,23 @@
+/* =======================================================
+         GLOBAL STYLE OVERRIDES & VARIABLES
+======================================================= */
 html, :root {
     scroll-behavior: auto !important;
+    --primary-gold: #d4af37;
+    --gold-glow: rgba(212, 175, 55, 0.25);
+    --dark-gray: #2f2f2f;
+    --transition-slow: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-medium: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-fast: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Prevent horizontal overflow across the entire project */
+/* Prevent horizontal scroll layout issues on mobile viewports */
 html, body {
     overflow-x: hidden !important;
     width: 100%;
 }
 
-/* Global Text Selection Highlight (Solid Light Gold with High-Contrast Dark Text) */
+/* Premium Gold Text Selection Highlight */
 ::selection {
     background-color: #e9cb70 !important;
     color: #2f3e46 !important;
@@ -16,4 +25,303 @@ html, body {
 ::-moz-selection {
     background-color: #e9cb70 !important;
     color: #2f3e46 !important;
+}
+
+/* =======================================================
+         GPU-ACCELERATED KEYFRAME ANIMATIONS
+======================================================= */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulseGold {
+    0% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+    }
+}
+
+@keyframes shineGold {
+    to {
+        background-position: 200% center;
+    }
+}
+
+@keyframes floatGentle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes shimmer {
+    100% {
+        left: 200%;
+    }
+}
+
+/* =======================================================
+         GLOBAL ROUTE TRANSITIONS
+======================================================= */
+router-outlet + * {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* =======================================================
+         HERO SECTION LOAD ANIMATIONS
+======================================================= */
+.contact-banner h1,
+.litigation-hero-new h1,
+.advisory-hero-info h1,
+.audit-banner h1,
+.tax-hero-section h1,
+.about-banner h1,
+.carousel-caption h1 {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.contact-banner p,
+.litigation-hero-new p,
+.advisory-hero-info p,
+.audit-banner p,
+.tax-hero-section p,
+.about-banner p,
+.carousel-caption p {
+    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards both;
+}
+
+.contact-banner .btn,
+.litigation-hero-new .btn,
+.advisory-hero-info .btn,
+.audit-banner .btn,
+.tax-hero-section .btn,
+.about-banner .btn,
+.carousel-caption .btn,
+.hero-badge,
+.section-subtitle-badge {
+    animation: zoomIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards both;
+}
+
+/* =======================================================
+         METALLIC GRADIENT TEXT SHINE
+======================================================= */
+.text-gold, 
+.service-number, 
+.directory-num {
+    background: linear-gradient(to right, #d4af37 0%, #f6e6b4 50%, #d4af37 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineGold 3.5s linear infinite;
+    display: inline-block;
+}
+
+/* =======================================================
+         LUXURY SHIMMER SWEEP FOR BUTTONS
+======================================================= */
+.btn-gold,
+.btn-gold-solid,
+.btn-gold-solid-custom,
+.btn-primary-custom,
+.talk-btn,
+.btn-send {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-gold::before,
+.btn-gold-solid::before,
+.btn-gold-solid-custom::before,
+.btn-primary-custom::before,
+.talk-btn::before,
+.btn-send::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.25) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-25deg);
+    transition: none;
+    pointer-events: none;
+}
+
+.btn-gold:hover::before,
+.btn-gold-solid:hover::before,
+.btn-gold-solid-custom:hover::before,
+.btn-primary-custom:hover::before,
+.talk-btn:hover::before,
+.btn-send:hover::before {
+    animation: shimmer 1.3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.btn-gold:hover,
+.btn-gold-solid:hover,
+.btn-gold-solid-custom:hover,
+.btn-primary-custom:hover,
+.talk-btn:hover,
+.btn-send:hover {
+    animation: pulseGold 1.3s infinite;
+}
+
+/* =======================================================
+         SERVICE CARDS TRANSITIONS & HOVER ELEVATIONS
+======================================================= */
+.service-box,
+.info-service-card,
+.diagnostic-card,
+.process-info-card,
+.stage-box,
+.pillar-card,
+.highlight-card,
+.phase-card,
+.stat-box,
+.asymmetric-card,
+.standard-item,
+.why-item {
+    transition: var(--transition-slow) !important;
+}
+
+.service-box:hover,
+.info-service-card:hover,
+.diagnostic-card:hover,
+.process-info-card:hover,
+.stage-box:hover,
+.pillar-card:hover,
+.highlight-card:hover,
+.phase-card:hover,
+.stat-box:hover,
+.asymmetric-card:hover,
+.standard-item:hover {
+    transform: translateY(-8px) scale(1.005) !important;
+    box-shadow: 0 18px 35px rgba(212, 175, 55, 0.12) !important;
+}
+
+/* Icon Rotate & Glow inside Cards */
+.service-box:hover i,
+.info-service-card:hover i,
+.diagnostic-card:hover i,
+.asymmetric-card:hover i,
+.highlight-card:hover i,
+.phase-card:hover i,
+.stage-box:hover i {
+    transform: rotate(12deg) scale(1.08);
+    text-shadow: 0 0 10px var(--primary-gold);
+    transition: var(--transition-medium);
+}
+
+/* Button & Link Arrow Slide */
+.btn:hover i, 
+.advisory-link-action:hover i, 
+.directory-action-link:hover i {
+    transform: translateX(6px) !important;
+    transition: var(--transition-fast);
+}
+
+/* =======================================================
+         CONTACT INPUT FOCUS GLOW
+======================================================= */
+.form-control:focus, 
+.form-select:focus {
+    border-color: var(--primary-gold) !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.25) !important;
+    outline: none !important;
+}
+
+/* =======================================================
+         FOOTER ACCENT LINKS
+======================================================= */
+.footer-components a {
+    position: relative;
+    text-decoration: none;
+}
+
+.footer-components a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1.5px;
+    bottom: -3px;
+    left: 0;
+    background-color: var(--primary-gold);
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer-components a:hover::after {
+    width: 100%;
+}
+
+.footer-components a i:hover,
+.footer-components .social-icons a:hover,
+.social-links a:hover {
+    transform: translateY(-3px) rotate(360deg);
+    color: var(--primary-gold) !important;
+    text-shadow: 0 0 8px var(--primary-gold);
+    transition: var(--transition-slow);
+}
+
+/* =======================================================
+         SCROLL-TO-TOP BUTTON FLOATING
+======================================================= */
+.scroll-top, 
+.back-to-top, 
+.scroll-to-top, 
+.bi-arrow-up-circle-fill,
+.bi-chevron-up {
+    animation: floatGentle 3s ease-in-out infinite;
+}
+
+/* =======================================================
+         ACCESSIBILITY (RESPECT REDUCED MOTION)
+======================================================= */
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        animation-delay: -1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        background-attachment: scroll !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+    }
 }
