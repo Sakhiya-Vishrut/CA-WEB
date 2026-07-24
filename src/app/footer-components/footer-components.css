@@ -131,12 +131,29 @@ hr{
     color:#fff;
     font-size:22px;
     box-shadow:0 5px 15px rgba(0,0,0,.3);
-    transition:.3s;
+    transition: opacity .3s ease, visibility .3s ease, transform .3s ease, background .3s ease;
     z-index:999;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(20px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
 }
 
-#topBtn:hover{
+#topBtn.show{
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+
+}
+
+#topBtn.show:hover{
 
     background:#b9911a;
     transform:translateY(-5px);
