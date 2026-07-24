@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, AfterViewInit, inject, ChangeDetectorRef } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
@@ -7,21 +7,40 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './footer-components.html',
   styleUrl: './footer-components.css',
 })
-export class FooterComponents implements OnInit {
+export class FooterComponents implements OnInit, AfterViewInit {
   showScrollBtn = false;
+  private cdr = inject(ChangeDetectorRef);
 
   ngOnInit() {
     this.checkScroll();
   }
 
+  ngAfterViewInit() {
+    setTimeout(() => this.checkScroll(), 50);
+  }
+
   @HostListener('window:scroll', [])
+  @HostListener('window:resize', [])
   onWindowScroll() {
     this.checkScroll();
   }
 
   private checkScroll() {
     if (typeof window !== 'undefined') {
-      this.showScrollBtn = window.scrollY > 300;
+      const scrollPosition = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const shouldShow = scrollPosition > 200;
+      
+      this.showScrollBtn = shouldShow;
+      this.cdr.detectChanges();
+
+      const btn = document.getElementById('topBtn');
+      if (btn) {
+        if (shouldShow) {
+          btn.classList.add('show');
+        } else {
+          btn.classList.remove('show');
+        }
+      }
     }
   }
 
@@ -31,4 +50,5 @@ export class FooterComponents implements OnInit {
     }
   }
 }
+
 
