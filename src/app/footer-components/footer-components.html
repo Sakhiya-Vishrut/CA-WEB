@@ -117,7 +117,7 @@
 
 </footer>
 
-<button id="topBtn" [class.show]="showScrollBtn" (click)="scrollToTop()" aria-label="Scroll to top">
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
 
     <i class="bi bi-arrow-up"></i>
 
