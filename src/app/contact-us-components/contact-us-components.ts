@@ -1,15 +1,62 @@
 import { Component, AfterViewInit, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import emailjs from '@emailjs/browser'
+import Swal from 'sweetalert2';
+
 
 @Component({
   selector: 'app-contact-us-components',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './contact-us-components.html',
   styleUrl: './contact-us-components.css',
 })
 export class ContactUsComponents implements AfterViewInit {
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) { }
 
+  form = {
+    from_name: '',
+    from_email: '',
+    phone: '',
+    subject: '',
+    message: ''
+  }
+
+  sendEmail() {
+    emailjs.send(
+      'service_yt0kmno',
+      'template_fnp5o85',
+      this.form,
+      'oE_9KPaRMaSfxlM5o'
+    )
+      .then((response) => {
+
+        this.form = {
+          from_name: '',
+          from_email: '',
+          phone: '',
+          subject: '',
+          message: ''
+        };
+
+        Swal.fire({
+          icon: 'success',
+          title: 'Message Sent!',
+          text: 'Thank you for contacting us. We will get back to you soon.',
+          confirmButtonText: 'OK',
+          confirmButtonColor: '#d4af37'
+        });
+
+      })
+      .catch((error) => {
+        console.log('ERROR:', error);
+        console.log('Status:', error.status);
+        console.log('Text:', error.text);
+
+        alert(error.text);
+
+      });
+  }
   ngAfterViewInit() {
     if (isPlatformBrowser(this.platformId)) {
       // Stagger animate cards
@@ -18,7 +65,7 @@ export class ContactUsComponents implements AfterViewInit {
         const htmlCard = card as HTMLElement;
         htmlCard.style.opacity = '0';
         htmlCard.style.transform = 'translateY(30px)';
-        
+
         setTimeout(() => {
           htmlCard.animate([
             { opacity: 0, transform: 'translateY(30px)' },
@@ -36,9 +83,9 @@ export class ContactUsComponents implements AfterViewInit {
       rows.forEach(row => {
         const cols = Array.from(row.children).filter(child => {
           const className = child.className;
-          return className.includes('col-lg-6') || className.includes('col-md-6') || 
-                 className.includes('col-lg-5') || className.includes('col-lg-7') ||
-                 className.includes('col-lg-4') || className.includes('col-lg-8');
+          return className.includes('col-lg-6') || className.includes('col-md-6') ||
+            className.includes('col-lg-5') || className.includes('col-lg-7') ||
+            className.includes('col-lg-4') || className.includes('col-lg-8');
         });
 
         if (cols.length === 2) {
