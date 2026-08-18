@@ -1,13 +1,13 @@
 import { Component, AfterViewInit, Inject, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import emailjs from '@emailjs/browser'
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { FormsModule, NgForm } from '@angular/forms';
+import emailjs from '@emailjs/browser';
 import Swal from 'sweetalert2';
 
 
 @Component({
   selector: 'app-contact-us-components',
-  imports: [FormsModule],
+  imports: [FormsModule, CommonModule],
   templateUrl: './contact-us-components.html',
   styleUrl: './contact-us-components.css',
 })
@@ -19,25 +19,40 @@ export class ContactUsComponents implements AfterViewInit {
     from_email: '',
     phone: '',
     subject: '',
-    message: ''
-  }
+    message: '',
+    compliance: false
+  };
 
-  sendEmail() {
+  isSubmitting = false;
+  isSubmitted = false;
+
+  sendEmail(contactForm: NgForm) {
+    this.isSubmitted = true;
+    if (contactForm.invalid) {
+      contactForm.control.markAllAsTouched();
+      return;
+    }
+
+    this.isSubmitting = true;
+
     emailjs.send(
       'service_yt0kmno',
       'template_fnp5o85',
-      this.form,
+      {
+        from_name: this.form.from_name,
+        from_email: this.form.from_email,
+        phone: this.form.phone,
+        subject: this.form.subject,
+        message: this.form.message
+      },
       'oE_9KPaRMaSfxlM5o'
     )
       .then((response) => {
-
-        this.form = {
-          from_name: '',
-          from_email: '',
-          phone: '',
-          subject: '',
-          message: ''
-        };
+        this.isSubmitting = false;
+        this.isSubmitted = false;
+        contactForm.resetForm({
+          compliance: false
+        });
 
         Swal.fire({
           icon: 'success',
@@ -49,11 +64,15 @@ export class ContactUsComponents implements AfterViewInit {
 
       })
       .catch((error) => {
-        console.log('ERROR:', error);
-        console.log('Status:', error.status);
-        console.log('Text:', error.text);
+        this.isSubmitting = false;
+        console.error('EmailJS ERROR:', error);
 
-        alert(error.text);
+        Swal.fire({
+          icon: 'error',
+          title: 'Failed to Send',
+          text: error?.text || 'An error occurred while sending your message. Please try again.',
+          confirmButtonColor: '#d4af37'
+        });
 
       });
   }

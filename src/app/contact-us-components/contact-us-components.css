@@ -360,3 +360,25 @@ RESPONSIVE
         height: 280px;
     }
 }
+
+.form-control.is-invalid {
+  border-color: #dc3545;
+}
+
+.form-control.is-valid {
+  border-color: #198754;
+}
+
+.invalid-feedback {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.form-check-input.is-invalid {
+  border-color: #dc3545;
+}
+
+.btn-send:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
