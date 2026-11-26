@@ -1,9 +1,9 @@
 import { Component, HostListener, OnInit, AfterViewInit, inject, ChangeDetectorRef } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-footer-components',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink],
   templateUrl: './footer-components.html',
   styleUrl: './footer-components.css',
 })

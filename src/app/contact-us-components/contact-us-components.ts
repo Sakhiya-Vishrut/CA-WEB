@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, AfterViewInit, Inject, PLATFORM_ID, ElementRef } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import emailjs from '@emailjs/browser';
@@ -12,7 +12,10 @@ import Swal from 'sweetalert2';
   styleUrl: './contact-us-components.css',
 })
 export class ContactUsComponents implements AfterViewInit {
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) { }
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private elRef: ElementRef<HTMLElement>
+  ) { }
 
   form = {
     from_name: '',
@@ -78,8 +81,9 @@ export class ContactUsComponents implements AfterViewInit {
   }
   ngAfterViewInit() {
     if (isPlatformBrowser(this.platformId)) {
-      // Stagger animate cards
-      const cards = document.querySelectorAll('.contact-card, .desk-card, .contact-form');
+      const host = this.elRef.nativeElement;
+
+      const cards = host.querySelectorAll('.contact-card, .desk-card, .contact-form');
       cards.forEach((card, index) => {
         const htmlCard = card as HTMLElement;
         htmlCard.style.opacity = '0';
@@ -97,8 +101,8 @@ export class ContactUsComponents implements AfterViewInit {
         }, index * 150);
       });
 
-      // Stagger/Slide animations for side-by-side column layouts
-      const rows = document.querySelectorAll('.row');
+      const rows = host.querySelectorAll('.row');
+      const isDesktop = window.innerWidth >= 992;
       rows.forEach(row => {
         const cols = Array.from(row.children).filter(child => {
           const className = child.className;
@@ -110,16 +114,18 @@ export class ContactUsComponents implements AfterViewInit {
         if (cols.length === 2) {
           const leftCol = cols[0] as HTMLElement;
           const rightCol = cols[1] as HTMLElement;
+          const leftOffset = isDesktop ? 'translateX(-24px)' : 'translateY(20px)';
+          const rightOffset = isDesktop ? 'translateX(24px)' : 'translateY(20px)';
 
           leftCol.style.opacity = '0';
-          leftCol.style.transform = 'translateX(-30px)';
+          leftCol.style.transform = leftOffset;
           rightCol.style.opacity = '0';
-          rightCol.style.transform = 'translateX(30px)';
+          rightCol.style.transform = rightOffset;
 
           setTimeout(() => {
             leftCol.animate([
-              { opacity: 0, transform: 'translateX(-30px)' },
-              { opacity: 1, transform: 'translateX(0)' }
+              { opacity: 0, transform: leftOffset },
+              { opacity: 1, transform: 'translate(0, 0)' }
             ], {
               duration: 900,
               easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
@@ -129,8 +135,8 @@ export class ContactUsComponents implements AfterViewInit {
 
           setTimeout(() => {
             rightCol.animate([
-              { opacity: 0, transform: 'translateX(30px)' },
-              { opacity: 1, transform: 'translateX(0)' }
+              { opacity: 0, transform: rightOffset },
+              { opacity: 1, transform: 'translate(0, 0)' }
             ], {
               duration: 900,
               easing: 'cubic-bezier(0.16, 1, 0.3, 1)',

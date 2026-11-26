@@ -2,7 +2,7 @@
         ABOUT PAGE
 ==========================================*/
 
-:root {
+:host {
     --primary: #d4af37;
     --secondary: #2f3e46;
     --light: #f8f9fa;
@@ -15,19 +15,13 @@ ABOUT BANNER
 ==========================*/
 
 .about-banner {
-
     background: linear-gradient(rgba(25,38,48,.82), rgba(25,38,48,.82)), url(/assets/images/AboutUs-3.png);
-
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
-    padding: 120px 0;
-
+    padding: 165px 0 110px;
     text-align: center;
-
     color: #fff;
-
 }
 
 .section-subtitle {
@@ -97,6 +91,14 @@ COMMON
 
     background: var(--light);
 
+}
+
+.about-section img,
+.story-section img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+    display: block;
 }
 
 .about-image img {
@@ -199,31 +201,19 @@ MISSION
 }
 
 .icon-box {
-
     width: 80px;
-
     height: 80px;
-
-    margin: auto;
-
-    margin-bottom: 25px;
-
+    margin: 0 auto 25px;
     border-radius: 50%;
-
-    background: var(--primary);
-
+    background: #d4af37;
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
 }
 
 .icon-box i {
-
-    color: #d4af37 !important;
-    font-size: 70px;
+    color: #ffffff !important;
+    font-size: 34px;
 }
 
 .purpose-card h3 {
@@ -317,7 +307,7 @@ RESPONSIVE
 
     .about-banner {
 
-        padding: 90px 0;
+        padding: 135px 0 85px;
 
     }
 
@@ -341,7 +331,7 @@ RESPONSIVE
 
     .purpose-card {
 
-        margin-bottom: 25px;
+        margin-bottom: 10px;
 
     }
 
@@ -351,7 +341,7 @@ RESPONSIVE
 
     .about-banner {
 
-        padding: 80px 20px;
+        padding: 115px 16px 65px;
 
     }
 
@@ -406,7 +396,7 @@ RESPONSIVE
 
     .about-banner {
 
-        padding: 70px 15px;
+        padding: 110px 12px 55px;
 
     }
 

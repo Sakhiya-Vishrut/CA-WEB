@@ -55,6 +55,13 @@ CONTACT SECTION
     margin: 0;
     color: #666;
     line-height: 1.7;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.desk-card p {
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 /*=========================================
@@ -157,6 +164,7 @@ INTERACTIVE GOOGLE MAP & WRAPPER
 
 .map-wrapper {
     position: relative;
+    z-index: 1;
     width: 100%;
 }
 
@@ -240,7 +248,7 @@ CONTACT HERO
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    padding: 150px 0;
+    padding: 165px 0 110px;
     overflow: hidden;
 }
 
@@ -285,6 +293,9 @@ RESPONSIVE
 =========================================*/
 
 @media (max-width: 991px) {
+    .contact-banner {
+        padding: 135px 0 85px;
+    }
     .contact-form {
         margin-top: 20px;
     }
@@ -301,7 +312,7 @@ RESPONSIVE
 
 @media (max-width: 768px) {
     .contact-banner {
-        padding: 80px 20px;
+        padding: 115px 16px 65px;
     }
     .contact-banner h1 {
         font-size: 34px;
@@ -333,7 +344,7 @@ RESPONSIVE
 
 @media (max-width: 576px) {
     .contact-banner {
-        padding: 70px 15px;
+        padding: 110px 12px 55px;
     }
     .contact-banner h1 {
         font-size: 28px;
@@ -347,7 +358,7 @@ RESPONSIVE
         align-items: center;
     }
     .contact-form {
-        padding: 20px;
+        padding: 22px 16px;
     }
     .btn-send {
         width: 100%;

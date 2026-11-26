@@ -1,6 +1,10 @@
 /* =======================================================
          GLOBAL STYLE OVERRIDES & VARIABLES
 ======================================================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 html, :root {
     scroll-behavior: auto !important;
     --primary-gold: #d4af37;
@@ -11,10 +15,33 @@ html, :root {
     --transition-fast: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Prevent horizontal scroll layout issues on mobile viewports */
+/* Prevent horizontal scroll layout issues on all viewports */
 html, body {
-    overflow-x: hidden !important;
+    margin: 0;
+    padding: 0;
     width: 100%;
+    min-height: 100%;
+    overflow-x: clip;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+app-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+}
+
+img, svg, video, iframe {
+    max-width: 100%;
+}
+
+section {
+    overflow-x: clip;
 }
 
 /* Premium Gold Text Selection Highlight */

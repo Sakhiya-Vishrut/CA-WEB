@@ -85,7 +85,12 @@
     margin-bottom: 9px;
     color: #555555;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
+}
+
+.info-bullets li i {
+    margin-top: 3px;
+    flex-shrink: 0;
 }
 
 /* =========================================
@@ -119,6 +124,8 @@
 .info-note-box {
     border-top: 4px solid #d4af37 !important;
     max-width: 600px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 /* =========================================
@@ -138,7 +145,7 @@
 
 @media (max-width: 767.98px) {
     .advisory-hero-info {
-        padding: 110px 0 70px 0;
+        padding: 115px 0 65px 0;
     }
     .advisory-hero-info h1 {
         font-size: 30px;
@@ -152,6 +159,9 @@
 }
 
 @media (max-width: 575.98px) {
+    .advisory-hero-info {
+        padding: 110px 0 55px 0;
+    }
     .advisory-hero-info h1 {
         font-size: 26px;
     }
